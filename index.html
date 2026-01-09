@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>1803 Roster</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= GLOBAL ================= */
+* {
+    cursor: none;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: url("https://i.pinimg.com/originals/06/bb/79/06bb79b09356eab20d22eae0e65ccded.gif") center/cover no-repeat fixed;
+    font-family: Arial, sans-serif;
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* ================= TRANSLUCENT BORDERED TEXT ================= */
+h1,
+.subtitle,
+.info-box,
+.member,
+.footer {
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.35);
+    padding: 12px 20px;
+    border-radius: 14px;
+    box-shadow:
+        0 0 12px rgba(255,255,255,0.15),
+        inset 0 0 8px rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+}
+
+/* ================= HEADERS ================= */
+h1 {
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.85);
+    text-shadow: 0 0 20px rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.subtitle {
+    color: rgba(200,200,200,0.6);
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* ================= MENU ================= */
+.menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: fadeIn 1.5s ease;
+}
+
+.enter-btn {
+    padding: 15px 40px;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: white;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.enter-btn:hover {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    transform: scale(1.05);
+}
+
+/* ================= ROSTER ================= */
+.hidden {
+    display: none;
+}
+
+.roster-page {
+    padding: 20px 10px 60px;
+    height: 100vh;
+    overflow-y: auto;
+    animation: fadeIn 1s ease;
+}
+
+.info-box {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.roster {
+    max-width: 500px;
+    margin: auto;
+}
+
+.member {
+    margin: 12px 0;
+    transition: 0.2s;
+}
+
+.member:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* leader stronger */
+.leader {
+    border: 2px solid rgba(255,255,255,0.55);
+    box-shadow:
+        0 0 25px rgba(255,255,255,0.6),
+        inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+.role {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-top: 4px;
+    color: rgba(255,255,255,0.6);
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+}
+
+/* ================= BLOOD EFFECT ================= */
+.blood {
+    position: absolute;
+    top: -60px;
+    width: 3px;
+    height: 40px;
+    background: linear-gradient(to bottom, #7a0000, #ff0000);
+    border-radius: 0 0 5px 5px;
+    opacity: 0.9;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ================= CUSTOM CURSOR ================= */
+.cursor {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 15px white, 0 0 30px white;
+    z-index: 9999;
+}
+
+.trail {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fadeTrail 0.6s linear forwards;
+}
+
+@keyframes fadeTrail {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND MUSIC (ACTIVE) -->
+<audio autoplay loop>
+    <source src="walk-em-down.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- MAIN MENU -->
+<div class="menu" id="menu">
+    <h1>Welcome to 1803 Roster</h1>
+    <div class="subtitle">Black • White • Void</div>
+    <button class="enter-btn" onclick="enterSite()">ENTER</button>
+</div>
+
+<!-- ROSTER PAGE -->
+<div class="roster-page hidden" id="rosterPage">
+    <h1>1803 #2026 Roster</h1>
+    <div class="info-box">Victims: 4819 • Truth Clan</div>
+
+    <div class="roster">
+        <div class="member leader">Ceen<div class="role">MAIN LEADER</div></div>
+        <div class="member">Entity</div>
+        <div class="member">Akainu</div>
+        <div class="member">Kuro</div>
+        <div class="member">Kaido</div>
+        <div class="member">Striker</div>
+        <div class="member">Sin</div>
+        <div class="member">Zaa</div>
+        <div class="member">Drizzo</div>
+        <div class="member">Midnight</div>
+        <div class="member">Myl</div>
+        <div class="member">Necrox</div>
+        <div class="member">Cleo</div>
+    </div>
+
+    <div class="footer">1803 • 2026</div>
+</div>
+
+<script>
+/* ENTER */
+function enterSite() {
+    document.getElementById("menu").classList.add("hidden");
+    document.getElementById("rosterPage").classList.remove("hidden");
+    startBlood();
+}
+
+/* BLOOD */
+function startBlood() {
+    setInterval(() => {
+        const blood = document.createElement("div");
+        blood.className = "blood";
+        blood.style.left = Math.random() * window.innerWidth + "px";
+        blood.style.height = 30 + Math.random() * 70 + "px";
+        blood.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(blood);
+        setTimeout(() => blood.remove(), 7000);
+    }, 250);
+}
+
+/* CURSOR */
+const cursor = document.getElementById("cursor");
+document.addEventListener("mousemove", e => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    const trail = document.createElement("div");
+    trail.className = "trail";
+    trail.style.left = e.clientX + "px";
+    trail.style.top = e.clientY + "px";
+    document.body.appendChild(trail);
+    setTimeout(() => trail.remove(), 600);
+});
+</script>
+
+</body>
+</html>
